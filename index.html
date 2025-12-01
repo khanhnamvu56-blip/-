@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>证书查询系统</title>
+    <style>
+        body { text-align: center; padding: 50px; font-family: sans-serif; }
+        input { padding: 10px; width: 200px; }
+        button { padding: 10px 20px; }
+        #result { margin-top: 20px; }
+        img { max-width: 100%; border: 1px solid #ddd; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h2>在线证书查询</h2>
+    <input type="text" id="searchInput" placeholder="请输入姓名或编号">
+    <button onclick="search()">查询</button>
+    <div id="result"></div>
+
+    <script src="data.js"></script>
+    <script>
+        function search() {
+            var input = document.getElementById("searchInput").value;
+            var resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = "查无此人";
+            
+            for (var i = 0; i < certificates.length; i++) {
+                // 如果名字或者ID匹配
+                if (certificates[i].name == input || certificates[i].id == input) {
+                    resultDiv.innerHTML = `
+                        <h3>查询成功: ${certificates[i].name}</h3>
+                        <img src="${certificates[i].image}">
+                    `;
+                    return;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
